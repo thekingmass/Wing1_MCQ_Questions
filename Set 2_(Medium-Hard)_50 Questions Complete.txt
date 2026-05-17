@@ -1,0 +1,835 @@
+SET - 2 | Complete 50 questions set for WIngs - 1
+
+Q1.
+console.log(1);
+
+setTimeout(() => console.log(2));
+
+Promise.resolve().then(() => {
+  console.log(3);
+});
+
+queueMicrotask(() => {
+  console.log(4);
+});
+
+console.log(5);
+
+A. 1 5 3 4 2
+B. 1 3 4 5 2
+C. 1 5 4 3 2
+D. 1 5 2 3 4
+
+Correct Answer: A
+
+Reason:
+Sync code runs first → 1,5
+Promise.then() enters microtask queue before queueMicrotask()
+Timer executes last.
+
+==================================================
+
+Q2.
+function App() {
+  const [count, setCount] = React.useState(0);
+
+  React.useEffect(() => {
+    console.log(count);
+  }, []);
+
+  return (
+    <button onClick={() => setCount(count + 1)}>
+      Click
+    </button>
+  );
+}
+
+A. Updated count every time
+B. Only initial value
+C. undefined
+D. Infinite loop
+
+Correct Answer: B
+
+Reason:
+Empty dependency array means effect runs only once after mount.
+
+==================================================
+
+Q3.
+const obj = {
+  name: "John",
+  greet() {
+    console.log(this.name);
+  }
+};
+
+const fn = obj.greet;
+fn();
+
+A. John
+B. undefined
+C. null
+D. Error
+
+Correct Answer: B
+
+Reason:
+Method loses object context when assigned separately.
+
+==================================================
+
+Q4.
+MongoDB aggregation stage used before $group to reduce documents:
+
+A. $sort
+B. $match
+C. $limit
+D. $lookup
+
+Correct Answer: B
+
+Reason:
+$match filters documents before grouping.
+
+==================================================
+
+Q5.
+console.log(typeof typeof 1);
+
+A. number
+B. string
+C. undefined
+D. object
+
+Correct Answer: B
+
+Reason:
+typeof 1 → "number"
+typeof "number" → "string"
+
+==================================================
+
+Q6.
+Express middleware execution order is:
+
+A. Random
+B. Bottom to top
+C. Top to bottom
+D. Depends on request type
+
+Correct Answer: C
+
+Reason:
+Middleware executes sequentially in declared order.
+
+==================================================
+
+Q7.
+let a = [1,2];
+let b = [...a];
+
+b.push(3);
+
+console.log(a.length);
+
+A. 2
+B. 3
+C. undefined
+D. Error
+
+Correct Answer: A
+
+Reason:
+Spread operator creates shallow copy.
+
+==================================================
+
+Q8.
+AWS service mainly used for CDN:
+
+A. Lambda
+B. CloudFront
+C. IAM
+D. EC2
+
+Correct Answer: B
+
+Reason:
+CloudFront is AWS CDN service.
+
+==================================================
+
+Q9.
+Promise.resolve()
+.then(() => {
+  return Promise.reject("Error");
+})
+.catch(err => console.log(err));
+
+A. Nothing
+B. Promise rejected
+C. Error
+D. undefined
+
+Correct Answer: C
+
+Reason:
+Rejected promise is caught by catch block.
+
+==================================================
+
+Q10.
+React state updates inside same event are usually:
+
+A. Ignored
+B. Batched
+C. Synchronous
+D. Delayed forever
+
+Correct Answer: B
+
+Reason:
+React batches updates for performance optimization.
+
+==================================================
+
+Q11.
+console.log(1 + "2" + 3);
+
+A. 123
+B. 15
+C. 33
+D. NaN
+
+Correct Answer: A
+
+Reason:
+1 + "2" → "12"
+"12" + 3 → "123"
+
+==================================================
+
+Q12.
+MongoDB $lookup is similar to:
+
+A. GROUP BY
+B. ORDER BY
+C. JOIN
+D. LIMIT
+
+Correct Answer: C
+
+Reason:
+$lookup joins collections.
+
+==================================================
+
+Q13.
+for(var i=0;i<3;i++){
+  setTimeout(()=>console.log(i),0);
+}
+
+A. 0 1 2
+B. 3 3 3
+C. 2 2 2
+D. undefined undefined undefined
+
+Correct Answer: B
+
+Reason:
+var is function-scoped.
+Loop completes before callbacks execute.
+
+==================================================
+
+Q14.
+AWS IAM Policy defines:
+
+A. Servers
+B. Permissions
+C. Storage
+D. VPC
+
+Correct Answer: B
+
+Reason:
+Policies define permissions.
+
+==================================================
+
+Q15.
+console.log([] === []);
+
+A. true
+B. false
+C. undefined
+D. Error
+
+Correct Answer: B
+
+Reason:
+Different array references.
+
+==================================================
+
+Q16.
+React component re-renders when:
+
+A. Parent re-renders
+B. State changes
+C. Props change
+D. All of the above
+
+Correct Answer: D
+
+Reason:
+All these can trigger re-rendering.
+
+==================================================
+
+Q17.
+async function test(){
+  console.log(1);
+  await Promise.resolve();
+  console.log(2);
+}
+test();
+console.log(3);
+
+A. 1 2 3
+B. 1 3 2
+C. 3 1 2
+D. 2 1 3
+
+Correct Answer: B
+
+Reason:
+await pauses async function.
+Remaining code executes first.
+
+==================================================
+
+Q18.
+Which Express middleware parses JSON body?
+
+A. express.static()
+B. express.json()
+C. express.router()
+D. express.send()
+
+Correct Answer: B
+
+Reason:
+express.json() parses incoming JSON.
+
+==================================================
+
+Q19.
+console.log(Boolean([]));
+
+A. false
+B. true
+C. undefined
+D. Error
+
+Correct Answer: B
+
+Reason:
+Empty arrays are truthy.
+
+==================================================
+
+Q20.
+AWS EBS is:
+
+A. Object storage
+B. Block storage
+C. CDN
+D. Database
+
+Correct Answer: B
+
+Reason:
+EBS provides block-level storage for EC2.
+
+==================================================
+
+Q21.
+let x = null;
+console.log(x == undefined);
+
+A. true
+B. false
+C. Error
+D. NaN
+
+Correct Answer: A
+
+Reason:
+Loose equality treats null and undefined as equal.
+
+==================================================
+
+Q22.
+React hook used for memoization:
+
+A. useEffect
+B. useMemo
+C. useRef
+D. useContext
+
+Correct Answer: B
+
+Reason:
+useMemo memoizes expensive calculations.
+
+==================================================
+
+Q23.
+console.log(!!"0");
+
+A. false
+B. true
+C. undefined
+D. Error
+
+Correct Answer: B
+
+Reason:
+Non-empty strings are truthy.
+
+==================================================
+
+Q24.
+MongoDB operator for array unwinding:
+
+A. $push
+B. $pull
+C. $unwind
+D. $slice
+
+Correct Answer: C
+
+Reason:
+$unwind separates array elements into documents.
+
+==================================================
+
+Q25.
+const user = {name:"A"};
+const copy = user;
+
+copy.name = "B";
+
+console.log(user.name);
+
+A. A
+B. B
+C. undefined
+D. Error
+
+Correct Answer: B
+
+Reason:
+Objects are reference types.
+
+==================================================
+
+Q26.
+AWS Lambda pricing depends mainly on:
+
+A. RAM only
+B. Execution time
+C. Storage size
+D. Number of VPCs
+
+Correct Answer: B
+
+Reason:
+Billing depends on execution duration and memory usage.
+
+==================================================
+
+Q27.
+console.log("5" * "2");
+
+A. 10
+B. 52
+C. NaN
+D. Error
+
+Correct Answer: A
+
+Reason:
+* operator forces numeric conversion.
+
+==================================================
+
+Q28.
+React key should ideally be:
+
+A. Random every render
+B. Stable and unique
+C. Array object
+D. Optional always
+
+Correct Answer: B
+
+Reason:
+Stable keys help React track elements efficiently.
+
+==================================================
+
+Q29.
+setTimeout(() => console.log("A"));
+
+Promise.resolve().then(() => {
+  console.log("B");
+});
+
+queueMicrotask(() => {
+  console.log("C");
+});
+
+console.log("D");
+
+A. D B C A
+B. D C B A
+C. A B C D
+D. D A B C
+
+Correct Answer: A
+
+Reason:
+Sync → D
+Microtasks in insertion order → B,C
+Timer last → A
+
+==================================================
+
+Q30.
+MongoDB index drawback:
+
+A. Faster writes
+B. Extra storage usage
+C. No effect
+D. Reduces RAM always
+
+Correct Answer: B
+
+Reason:
+Indexes improve reads but consume storage.
+
+==================================================
+
+Q31.
+console.log([] + []);
+
+A. []
+B. ""
+C. undefined
+D. Error
+
+Correct Answer: B
+
+Reason:
+Arrays convert to empty strings.
+
+==================================================
+
+Q32.
+AWS service for DNS management:
+
+A. Route53
+B. S3
+C. IAM
+D. Lambda
+
+Correct Answer: A
+
+Reason:
+Route53 manages domains and DNS.
+
+==================================================
+
+Q33.
+function test(){
+  return () => console.log(this);
+}
+
+const fn = test();
+fn();
+
+A. window
+B. function
+C. undefined
+D. null
+
+Correct Answer: A
+
+Reason:
+Arrow functions inherit lexical this.
+
+==================================================
+
+Q34.
+React useRef changing value causes:
+
+A. Re-render
+B. Infinite render
+C. No re-render
+D. Error
+
+Correct Answer: C
+
+Reason:
+useRef updates do not trigger renders.
+
+==================================================
+
+Q35.
+console.log(parseInt("10px"));
+
+A. 10
+B. NaN
+C. px10
+D. Error
+
+Correct Answer: A
+
+Reason:
+parseInt extracts valid leading integer.
+
+==================================================
+
+Q36.
+Express route handlers are executed:
+
+A. Sequentially
+B. Randomly
+C. In parallel
+D. Only once globally
+
+Correct Answer: A
+
+Reason:
+Handlers execute in sequence.
+
+==================================================
+
+Q37.
+console.log(NaN === NaN);
+
+A. true
+B. false
+C. undefined
+D. Error
+
+Correct Answer: B
+
+Reason:
+NaN is never equal to itself.
+
+==================================================
+
+Q38.
+AWS security group acts as:
+
+A. Firewall
+B. Database
+C. CDN
+D. Load balancer
+
+Correct Answer: A
+
+Reason:
+Security groups filter network traffic.
+
+==================================================
+
+Q39.
+console.log(1 < 2 < 3);
+
+A. true
+B. false
+C. undefined
+D. Error
+
+Correct Answer: A
+
+Reason:
+1 < 2 → true
+true becomes 1
+1 < 3 → true
+
+==================================================
+
+Q40.
+MongoDB _id field is:
+
+A. Optional always
+B. Unique identifier
+C. Array field
+D. Aggregation stage
+
+Correct Answer: B
+
+Reason:
+_id uniquely identifies documents.
+
+==================================================
+
+Q41.
+console.log("2" + 1 - 1);
+
+A. 20
+B. 21
+C. 20-1
+D. NaN
+
+Correct Answer: A
+
+Reason:
+"2"+1 → "21"
+"21"-1 → 20
+
+==================================================
+
+Q42.
+React useMemo mainly improves:
+
+A. Styling
+B. Performance
+C. Routing
+D. State mutation
+
+Correct Answer: B
+
+Reason:
+Avoids unnecessary recalculations.
+
+==================================================
+
+Q43.
+let a = {};
+console.log(Boolean(a));
+
+A. false
+B. true
+C. undefined
+D. Error
+
+Correct Answer: B
+
+Reason:
+Objects are truthy.
+
+==================================================
+
+Q44.
+AWS Auto Scaling helps with:
+
+A. Security
+B. Automatic instance scaling
+C. Storage
+D. IAM
+
+Correct Answer: B
+
+Reason:
+Automatically adjusts server count based on load.
+
+==================================================
+
+Q45.
+console.log([1,2] + [3,4]);
+
+A. 1,23,4
+B. 1234
+C. NaN
+D. Error
+
+Correct Answer: A
+
+Reason:
+Arrays convert to strings before concatenation.
+
+==================================================
+
+Q46.
+MongoDB $project is used for:
+
+A. Filtering fields
+B. Sorting
+C. Grouping
+D. Joining
+
+Correct Answer: A
+
+Reason:
+$project selects/transforms fields.
+
+==================================================
+
+Q47.
+console.log(false == "0");
+
+A. true
+B. false
+C. undefined
+D. Error
+
+Correct Answer: A
+
+Reason:
+Both convert to numeric 0.
+
+==================================================
+
+Q48.
+React Context API helps avoid:
+
+A. Hooks
+B. Prop drilling
+C. State updates
+D. Re-rendering always
+
+Correct Answer: B
+
+Reason:
+Context shares data without passing props deeply.
+
+==================================================
+
+Q49.
+console.log(typeof []);
+
+A. array
+B. object
+C. undefined
+D. list
+
+Correct Answer: B
+
+Reason:
+Arrays are technically objects in JS.
+
+==================================================
+
+Q50.
+async function a(){
+  return await Promise.resolve(5);
+}
+
+a().then(console.log);
+
+A. Promise {5}
+B. 5
+C. undefined
+D. Error
+
+Correct Answer: B
+
+Reason:
+Resolved value gets printed by then().
