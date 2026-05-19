@@ -1,0 +1,1330 @@
+MONGODB AGGREGATION SCENARIOS (BASIC TO ADVANCED)
+=================================================
+Collection is assumed to be: db.collection
+(Change to db.products or another collection name as needed.)
+
+Each scenario is expressed in plain English so you can later
+write the aggregation pipeline yourself.
+
+
+BASIC SCENARIOS
+===============
+
+Scenario 1: Simple filter by equality
+-------------------------------------
+Description:
+Find all products that belong to the "Electronics" category.
+Show only name, category, and price.
+
+Notes:
+- Use $match on category.
+- Use $project to limit fields.
+
+Query:
+db.collection.aggregate([
+  {
+    $match: {
+      category: "Electronics"
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      name: 1,
+      price: 1,
+      category: 1
+    }
+  }
+])
+
+
+Scenario 2: Filter with comparison ($gt)
+----------------------------------------
+Description:
+Find all products with price greater than 500.
+Show name and price sorted by price descending.
+
+Notes:
+- Use $match with price: { $gt: 500 }.
+- Use $sort on price: -1.
+- Optional: $project to hide _id.
+
+Query:
+db.collection.aggregate([
+  {
+    $match: {
+      price: {
+        $gt: 500
+      }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      name: 1,
+      price: 1
+    }
+  },
+  {
+    $sort: {
+      price: -1
+    }
+  }
+])
+
+
+
+Scenario 3: Filter with range ($gte, $lte)
+------------------------------------------
+Description:
+Find products with price between 50 and 200 (inclusive).
+Show name, category, and price.
+
+Notes:
+- Use $match with price: { $gte: 50, $lte: 200 }.
+- Use $project to select fields.
+
+Query:
+db.collection.aggregate([
+  {
+    $match: {
+      price: {
+        $gte: 50,
+        $lte: 200
+      }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      name: 1,
+      price: 1,
+      category: 1
+    }
+  },
+  {
+    $sort: {
+      price: 1
+    }
+  }
+])
+
+
+Scenario 4: Combine conditions with $and / implicit AND
+-------------------------------------------------------
+Description:
+Find in-stock Electronics products (category = "Electronics" AND inStock = true).
+Show name, category, price, inStock.
+
+Notes:
+- Either use implicit AND (two fields inside $match),
+  or an explicit $and array.
+
+Query-1:
+db.collection.aggregate([
+  {
+    $match: {
+      category: "Electronics",
+      inStock: true
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      name: 1,
+      price: 1,
+      category: 1,
+      inStock: 1
+    }
+  }
+])
+
+Query-2:
+db.collection.aggregate([
+  {
+    $match: {
+      $and: [
+        {
+          category: "Electronics"
+        },
+        {
+          inStock: true
+        }
+      ]
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      name: 1,
+      price: 1,
+      category: 1,
+      inStock: 1
+    }
+  }
+])
+
+Scenario 5: Combine conditions with $or
+--------------------------------------
+Description:
+Find products that are either in category "Books" OR "Stationery".
+Show name and category.
+
+Notes:
+- Use $match with $or and two conditions.
+
+Query:
+db.collection.aggregate([
+  {
+    $match: {
+      $or: [
+        {
+          category: "Books"
+        },
+        {
+          category: "Stationary"
+        }
+      ]
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      name: 1,
+      category: 1
+    }
+  }
+])
+
+
+Scenario 6: Use $in for multiple categories
+-------------------------------------------
+Description:
+Find products where category is one of:
+"Books", "Stationery", or "Accessories".
+Show name and category.
+
+Notes:
+- Use $match with category: { $in: [...] }.
+
+Query:
+db.collection.aggregate([
+  {
+    $match: {
+      category: {
+        $in: [
+          "Books",
+          "Stationery",
+          "Accessories"
+        ]
+      }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      name: 1,
+      category: 1
+    }
+  }
+])
+
+
+Scenario 7: Exclude a category using $ne | 
+[$ne = not equal to]
+[$nin = not in]
+---------------------------------------
+Description:
+Find all products that are NOT in category "Electronics".
+Show name and category.
+
+Notes:
+- Use $match with category: { $ne: "Electronics" }.
+
+Query:
+db.collection.aggregate([
+  {
+    $match: {
+      category: {
+        $ne: "Electronics"
+      }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      name: 1,
+      category: 1
+    }
+  }
+])
+
+
+Scenario 8: Find products with a specific tag
+--------------------------------------------
+Description:
+Find all products whose tags array includes "gaming".
+Show name and tags.
+
+Notes:
+- Use $match with tags: "gaming".
+- Remember: matching a single value works directly on arrays.
+
+Query:
+db.collection.aggregate([
+  {
+    $match: {
+      tags: {
+        $in: [
+          "gaming"
+        ]
+      }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      name: 1,
+      tags: 1
+    }
+  }
+])
+
+
+Scenario 9: Array contains multiple values ($all)
+-------------------------------------------------
+Description:
+Find products whose tags array contains BOTH "laptop" and "gaming".
+Show name, price, and tags.
+
+Notes:
+- Use $match with tags: { $all: ["laptop","gaming"] }.
+
+Query-1:
+db.collection.aggregate([
+  {
+    $match: {
+      tags: {
+        $all: [
+          "gaming",
+          "laptop"
+        ]
+      }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      name: 1,
+      tags: 1,
+      price: 1
+    }
+  }
+])
+
+
+Query-2:
+db.collection.aggregate([
+  {
+    $match: {
+      $and: [
+        {
+          tags: "gaming"
+        },
+        {
+          tags: "laptop"
+        }
+      ]
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      name: 1,
+      tags: 1,
+      price: 1
+    }
+  }
+])
+
+Scenario 10: Count documents with $count
+---------------------------------------
+Description:
+Count how many products exist in the collection.
+
+Notes:
+- Use aggregate with one stage: { $count: "total" }.
+Query: 
+db.collection.aggregate([
+  {
+    $count: "total"
+  }
+])
+
+
+INTERMEDIATE SCENARIOS
+======================
+
+Scenario 11: Count products per category ($group + $sum)
+--------------------------------------------------------
+Description:
+Group products by category and count how many products each category has.
+Sort by count descending.
+
+Notes:
+- Use $group with _id: "$category" and total: { $sum: 1 }.
+- Then $sort on total: -1.
+
+Query:
+db.collection.aggregate([
+  {
+    $group: {
+      _id: "$category",   // group by the category field
+      total: {$sum: 1}
+    }
+  },
+  {
+    $sort: {
+      total: -1           // sort by the count, descending
+    }
+  }
+])
+
+
+Scenario 12: Average price per category ($group + $avg)
+-------------------------------------------------------
+Description:
+For each category, calculate the average price.
+Show category and avgPrice, sorted by avgPrice descending.
+
+Notes:
+- Use $group with avgPrice: { $avg: "$price" }.
+- Use $sort afterwards.
+
+Query:
+db.collection.aggregate([
+  {
+    $group: {
+      _id: "$category",
+      // group by the category field
+      avgPrice: {
+        $avg: "$price"
+      }
+    }
+  },
+  {
+    $sort: {
+      avgPrice: -1
+    }
+  }
+])
+
+
+Scenario 13: Price statistics per brand
+---------------------------------------
+Description:
+For each brand, calculate:
+- number of products,
+- average price,
+- minimum price,
+- maximum price.
+
+Notes:
+- Use $group with _id: "$brand".
+- Add fields count, avgPrice, minPrice, maxPrice using $sum, $avg, $min, $max.
+
+Query:
+db.collection.aggregate([
+  {
+    $group: {
+      _id: "$brand",
+      noOfProducts: {
+        $sum: 1
+      },
+      averagePrice: {
+        $avg: "$price"
+      },
+      totalPrice: {
+        $sum: "$price"
+      },
+      maxPrice: {
+        $max: "$price"
+      },
+      minPrice: {
+        $min: "$price"
+      }
+    }
+  }
+])
+
+
+
+Scenario 14: Filtered group (group then filter)
+-----------------------------------------------
+Description:
+For each brand, compute average rating and product count.
+Then only keep brands that have at least 3 products.
+Sort by average rating descending.
+
+Notes:
+- $group by brand with avgRating and productCount.
+- $match on productCount: { $gte: 3 } after $group.
+- $sort on avgRating: -1.
+
+Query:
+db.collection.aggregate([
+  {
+    $group: {                   // Group
+      _id: "$brand",
+      averageRating: {
+        $avg: "$rating"
+      },
+      productCount: {
+        $sum: 1
+      }
+    }
+  },
+  {
+    $match: {                   //Filter
+      productCount: {
+        $gte: 3
+      }
+    }
+  },
+  {
+    $sort: {					//sort
+      averageRating: -1
+    }
+  }
+])
+
+
+Scenario 15: Use $addFields to compute priceWithTax
+---------------------------------------------------
+Description:
+For each product, add a field priceWithTax which is price * 1.18.
+Show name, price, and priceWithTax.
+
+Notes:
+- Use $addFields with $multiply.
+- Then $project to keep only needed fields.
+
+Query:
+db.collection.aggregate([
+  {
+    $addFields: {
+      priceWIthTax: {
+        $multiply: [
+          "$price",
+          1.18
+        ]
+      }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      name: 1,
+      price: 1,
+      priceWIthTax: 1
+    }
+  }
+])
+
+
+Scenario 16: Classify products by price tier using $cond
+--------------------------------------------------------
+Description:
+Add a field priceTier with values:
+- "cheap" if price < 50
+- "mid" if 50 <= price <= 200
+- "expensive" if price > 200
+
+Show name, price, and priceTier.
+
+Notes:
+- Use nested $cond in $addFields or $project.
+
+Query-1: using $addFields operator
+db.collection.aggregate([
+  {
+    $addFields: {
+      priceTier: {
+        $cond: [                  
+          {$lt: ["$price",50]},
+          "cheap",
+          {                        
+            $cond: [
+			  {$lte: ["$price",200]},
+              "mid",			
+              "expensive"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      name: 1,
+      price: 1,
+      priceTier: 1
+    }
+  }
+])
+
+
+Query-2: without using $addFields Operator
+db.collection.aggregate([
+  {
+    $project: {
+      _id: 0,
+      name: 1,
+      price: 1,
+      priceTier: {
+        $cond: [
+          {$lt: ["$price",50]},
+          "Cheap",
+          {$cond: [
+              {$lte: ["$price",200]},
+              "Mid",
+              "Expensive"
+            ]
+          }
+        ]
+      }
+    }
+  }
+])
+
+Query-3: using $switch operator
+db.collection.aggregate([
+  {
+    $project: {
+      _id: 0,
+      name: 1,
+      price: 1,
+      priceTier: {
+        $switch:{
+		   branches: [
+		    { case: { $lt: ["$price", 50] }, then: "cheap" },
+			{ case: { $lte: ["$price", 200] }, then: "mid" }
+			],default: "expensive"
+		}
+      }
+    }
+  }
+])
+
+
+Scenario 17: Sort + limit (top N)
+---------------------------------
+Description:
+Find the top 5 most expensive products.
+Show name, category, and price.
+
+Notes:
+- $sort by price descending.
+- $limit 5.
+
+Query-1:
+db.collection.aggregate([
+  {
+    $project: {
+      _id: 0,
+      name: 1,
+      category: 1,
+      price: 1
+    }
+  },
+  {
+    $sort: {
+      price: -1
+    }
+  },
+  {
+    $limit: 5
+  }
+])
+
+Scenario 18: Pagination with $skip and $limit
+---------------------------------------------
+Description:
+Get products sorted by name ascending, and show "page 2" with page size 10
+(i.e. skip first 10, then take 10).
+
+Notes:
+- $sort by name: 1.
+- $skip 10, then $limit 10.
+
+
+Query-1:
+db.collection.aggregate([
+  {
+    $sort:{
+	  name: 1
+	}
+  },
+  {
+    $skip: 5
+  },
+  {
+    $limit:5
+  }
+])
+
+
+Scenario 19: Products with many tags using $size + $expr
+--------------------------------------------------------
+Description:
+Find products that have at least 3 tags.
+Show name and tags.
+
+Notes:
+- Use $match with $expr and $size:
+  $expr: { $gte: [ { $size: "$tags" }, 3 ] }.
+
+
+Query:
+db.collection.aggregate([
+  {
+    $match:{
+      $expr:{$gte:[{$size:"$tags"},3]}
+    }
+  },
+  {
+    $project:{
+	  _id:0,
+	  name:1,
+	  tags:1
+	}
+  }
+])
+
+
+Scenario 20: Filter by date range
+---------------------------------
+Description:
+Find products created after 2024-02-01.
+Show name and createdAt, sorted by createdAt ascending.
+
+Notes:
+- $match on createdAt: { $gt: ISODate("2024-02-01T00:00:00Z") }.
+- $sort by createdAt: 1.
+
+
+Query:
+db.collection.aggregate([
+ {
+  $match:{
+    createdAt: { $gt: ISODate("2024-02-01T00:00:00Z")}
+  }
+ },
+ {
+   $project:{
+   _id:0,
+     name:1,
+	 createdAt:1
+   }
+ }, 
+ {
+   $sort:{createdAt:1}
+ }
+])
+
+
+ADVANCED SCENARIOS
+==================
+
+Scenario 21: Monthly product creation stats
+------------------------------------------
+Description:
+Group products by year and month of createdAt.
+For each year-month combination, compute:
+- number of products created in that month.
+
+Sort results by year then month ascending.
+
+Notes:
+- Use $group with _id: { year: { $year: "$createdAt" }, month: { $month: "$createdAt" } }.
+- Use $sum: 1 for count.
+- Use $sort on _id.year and _id.month.
+
+Query:
+db.collection.aggregate([
+ {
+   $group:{
+    _id:{
+	  year:{$year: "$createdAt"},
+	  month:{$month:"$createdAt"}
+	},
+	count:{$sum:1}
+   }
+ },
+ {
+   $sort:{"_id.year":1,"_id.month":1}
+ }
+])
+
+
+-- we can extract so many things from a date property (like:createdAt)
+
+db.collection.aggregate([
+  {
+    $project: {
+      createdAt: 1,
+      // keep original date
+      year: {
+        $year: "$createdAt"
+      },
+      month: {
+        $month: "$createdAt"
+      },
+      day: {
+        $dayOfMonth: "$createdAt"
+      },
+      hour: {
+        $hour: "$createdAt"
+      },
+      minute: {
+        $minute: "$createdAt"
+      },
+      second: {
+        $second: "$createdAt"
+      },
+      // Day / week info
+      dayOfWeek: {
+        $dayOfWeek: "$createdAt"
+      },
+      // 1 (Sunday) – 7 (Saturday)
+      week: {
+        $week: "$createdAt"
+      },
+      // week number (deprecated in newer versions)
+      isoWeek: {
+        $isoWeek: "$createdAt"
+      },
+      // ISO week number
+      isoWeekYear: {
+        $isoWeekYear: "$createdAt"
+      },
+      // ISO week-based year
+      dayOfYear: {
+        $dayOfYear: "$createdAt"
+      },
+      // 1 – 366
+      // Newer flexible operator (MongoDB 5.0+)
+      dateParts: {
+        $dateToParts: {
+          date: "$createdAt"
+        }// gives an object with year, month, day, hour, etc.
+        
+      },
+      // If you want a formatted string:
+      formatted: {
+        $dateToString: {
+          format: "%Y-%m-%d %H:%M:%S",
+          date: "$createdAt"
+        }
+      }
+    }
+  }
+])
+
+Scenario 22: Price buckets using $bucket
+---------------------------------------
+Description:
+Create price buckets:
+- [0, 50)
+- [50, 150)
+- [150, 400)
+- [400, 2000)
+For each bucket, compute how many products are in it and the average rating.
+
+Notes:
+- Use $bucket with boundaries [0,50,150,400,2000].
+- Use output fields: count ($sum:1) and avgRating ($avg:"$rating").
+- Optionally set default bucket for values outside range.
+
+
+
+Scenario 23: Automatic price buckets using $bucketAuto
+------------------------------------------------------
+Description:
+Automatically split products into 4 buckets based on price and
+report product count and average price per bucket.
+
+Notes:
+- Use $bucketAuto with buckets: 4 and output count + avgPrice.
+
+
+Query: 
+db.collection.aggregate([
+  {
+    $bucket: {
+      groupBy: "$price",
+      boundaries: [0, 50, 150, 400, 2000], 
+      default: "other", // optional: bucket for prices < 0 or >= 2000
+      output: {
+        count: { $sum: 1 },
+        avgRating: { $avg: "$rating" }
+      }
+    }
+  }
+])
+
+
+boundaries: [0, 50, 150, 400, 2000] - the bucket limit is excluded 
+eg. the bucket "0" will have products from price 0 to 49
+The bucket "50" will have products from price 50 to 399
+The bucket 4000 will have products from 400 to 1999
+NOTE: No Bucket will be withe the name "2000"
+The all other products will go in the other bucket
+
+
+Scenario 24: Filtered analytics by multiple conditions
+------------------------------------------------------
+Description:
+For each category, among products that:
+- are inStock = true
+- have price between 50 and 300
+- have rating >= 4.2
+compute:
+- average price
+- number of matching products (count)
+Return only categories where count >= 2, sorted by avgPrice descending.
+
+Notes:
+- $match first with price, rating, inStock conditions.
+- $group by category with avgPrice and count.
+- $match again on count >= 2.
+- $sort by avgPrice.
+
+Query:
+db.collection.aggregate([
+  {
+    $match: {
+      inStock: true,
+      $and: [
+        { price: {$lt: 300} },
+        { price: {$gt: 50} }
+      ],
+      rating: { $gt: 4.2 }
+    }
+  },
+  {
+    $group: {
+      _id: "$category",
+      count: { $sum: 1},
+      averagePrice: { $avg: "$price" }
+    }
+  },
+  {
+    $match: {count: { $gt: 2 } }
+  },
+  {
+    $sort: {
+      averagePrice: 1
+    }
+  }
+])
+
+Scenario 25: Brand performance summary
+--------------------------------------
+Description:
+For each brand:
+- count how many Electronics products it has,
+- compute average rating only for those Electronics products,
+- show only brands with avgRating >= 4.3,
+- sort by avgRating descending.
+
+Notes:
+- $match category: "Electronics" first.
+- $group by brand, compute count and avgRating.
+- $match on avgRating >= 4.3.
+- $sort.
+
+db.collection.aggregate([
+  {
+    $match:{
+      category:"Electronics"
+    }
+  },
+  {
+    $group:{
+      _id:"$brand",
+      count:{$sum:1},
+      averageRating:{$avg:"$rating"}
+    }
+  },
+  {
+    $match:{
+      averageRating:{$gt:4.3}
+    }
+  },
+  {
+    $sort:{
+      averageRating: -1
+    }
+  }
+])
+
+Scenario 26: Most and least expensive product per category
+----------------------------------------------------------
+Description:
+For each category, find:
+- the minimum price,
+- the maximum price.
+
+(Optional advanced: also include names of the min and max products.)
+
+Notes:
+- Basic: $group by category with minPrice ($min) and maxPrice ($max).
+- Advanced (names): use $push in $group or $lookup with additional stages,
+  or use $top/$bottom if MongoDB version supports it.
+
+Query: 1
+db.collection.aggregate([
+  {
+    $group:{
+      _id:"$category",
+      maxPrice:{$max:"$price"},
+      minPrice:{$min:"$price"}
+    }
+  }
+])
+
+Query 2: having name of the min and max product
+db.collection.aggregate([
+  {
+    $sort: {
+      category: 1,
+      price: 1
+    }
+  },
+  {
+    $group: {
+      _id: "$category",
+      productName_minPrice: {$first: "$name"},
+      productPriceMin:{$first: "$price"},
+      productName_maxPrice: {$last: "$name"},
+      productPriceMax:{$last: "$price"}
+    }
+  }
+])
+
+Scenario 27: Category and price tier matrix
+-------------------------------------------
+Description:
+Classify products into price tiers (cheap/mid/expensive as before),
+then for each (category, priceTier) pair, count how many products exist.
+
+Notes:
+- First stage: $addFields priceTier with $cond logic.
+- Second stage: $group by { category, priceTier } with count $sum:1.
+- Optionally $sort by category and priceTier.
+
+Query: 
+db.collection.aggregate([
+  {
+    $addFields:{
+      priceTier:{
+        $cond:[ //if
+          {$lt:["$price",500]}, // condition 
+          "Low", //then
+          { $cond:[ // elseif
+              {$lt:["$price",500]}, //condition
+              "Mid", //then
+              "High"  //else
+           ]         
+          } 
+        ]
+      }
+    }
+  },
+  {
+    $group:{
+      _id:["$category", "$priceTier"],
+      count:{
+        $sum:1
+      }
+    }
+  },
+  {
+    $sort:{
+      category:1,
+      priceTier:1
+    }
+  }
+])
+
+
+
+Scenario 28: Average rating per price bucket
+--------------------------------------------
+Description:
+Bucket products into price ranges (e.g., [0,100), [100,300), [300,1000)),
+and compute the average rating in each bucket.
+
+Notes:
+- Use $bucket or $bucketAuto on price.
+- Output average rating using $avg.
+
+Query:
+db.collection.aggregate([
+  {
+    $bucket:{
+      groupBy:"$price",
+      boundaries:[100,300,1000],
+      default:"Other",
+      output:{
+        count: {$sum:1},
+        averageRating:{$avg:"$price"} 
+      }
+    }
+  }
+])
+
+
+Scenario 29: Top N tags by frequency using $unwind
+--------------------------------------------------
+Description:
+Find which tags are most common across all products.
+Steps:
+- Unwind tags array so each tag becomes a separate document.
+- Group by tag value and count how many times each appears.
+- Sort by count descending.
+- Show top 5 tags.
+
+Notes:
+- Use $unwind: "$tags".
+- $group by _id: "$tags" with count $sum:1.
+- $sort and $limit.
+
+Query:
+db.collection.aggregate([
+  {
+    $unwind:"$tags"
+  },
+  {
+    $group:{
+      _id:"$tags",
+      count:{
+        $sum:1
+      }
+    }
+  },
+  {
+    $sort:{
+      count:-1
+    }
+  },
+  {
+    $limit:5
+  }
+])
+
+Scenario 30: Tag performance with average price
+-----------------------------------------------
+Description:
+For each tag (after unwinding tags), compute:
+- how many products have this tag (tagCount),
+- the average price of products having this tag (avgPrice).
+Show tags with tagCount >= 3, sorted by avgPrice descending.
+
+Notes:
+- Use $unwind on tags.
+- $group by tag.
+- $match on tagCount >= 3.
+- $sort by avgPrice.
+
+Query:
+db.collection.aggregate([
+  {
+    $unwind:"$tags"
+  },
+  {
+    $group:{
+      _id:"$tags",
+      count:{$sum:1},
+      averagePrice:{$avg:"$price"}
+    }
+  },
+  {
+    $match:{
+      count:{$gt:3}
+    }
+  },
+  {
+    $sort:{
+      averagePrice:-1
+    }
+  }
+])
+
+VERY ADVANCED / ANALYTICAL SCENARIOS
+====================================
+
+Scenario 31: Multi-step filter and group
+----------------------------------------
+Description:
+Among products created after 2024-02-01:
+- consider only in-stock items with rating >= 4.2,
+- group them by category and compute:
+  - count,
+  - average price,
+  - average rating.
+Sort by average rating descending.
+
+Notes:
+- $match on createdAt date and other fields.
+- $group by category.
+- $sort.
+
+
+
+Scenario 32: Complex conditional flag with $cond
+-----------------------------------------------
+Description:
+Add a boolean field "isPremium" where:
+- true if (price > 300 AND rating >= 4.5),
+- false otherwise.
+Then group by isPremium to count how many premium vs non-premium products exist.
+
+Notes:
+- $addFields isPremium with $cond and logical operators.
+- $group by isPremium with count $sum:1.
+
+
+
+Scenario 33: Combine $match, $group, and $project for reporting
+---------------------------------------------------------------
+Description:
+Build a report document for each category that looks like:
+{
+  category: "...",
+  totalProducts: <number>,
+  avgPrice: <number>,
+  minPrice: <number>,
+  maxPrice: <number>,
+  avgRating: <number>
+}
+Include only categories with at least 3 products.
+
+Notes:
+- $group by category with multiple aggregate fields.
+- $match on totalProducts >= 3.
+- $project to rename _id to category and include fields cleanly.
+
+
+
+Scenario 34: Trending category based on recent products
+-------------------------------------------------------
+Description:
+Focus only on products created in the last N months (you choose a date).
+Among those, find for each category:
+- how many new products were added (count).
+Sort by this count descending to see "trending" categories.
+
+Notes:
+- $match on createdAt >= given date.
+- $group by category, count.
+- $sort by count.
+
+
+
+Scenario 35: Rating tier distribution per category
+--------------------------------------------------
+Description:
+Classify rating into tiers:
+- "low"    : rating < 4.0
+- "medium" : 4.0 <= rating < 4.5
+- "high"   : rating >= 4.5
+Then produce counts for each (category, ratingTier) pair.
+
+Notes:
+- $addFields ratingTier with nested $cond.
+- $group by { category, ratingTier } with count.
+- Optional: $sort by category and ratingTier.
+
+
+
+Scenario 36: Detect "overpriced" products within each category
+--------------------------------------------------------------
+Description:
+For each category, compute the average price.
+Then find products whose price is greater than 1.5 * average price
+OF THEIR CATEGORY (i.e., potentially overpriced items).
+
+Notes:
+- One way (simpler in two aggregations):
+  1) $group by category to get avgPrice per category.
+  2) Join or apply logic in application code.
+- More advanced: $lookup or $setWindowFields if available.
+
+
+
+Scenario 37: Use $project with multiple computed fields
+-------------------------------------------------------
+Description:
+Create a view of products with:
+- name
+- price
+- rating
+- valueScore = rating / price
+Sort by valueScore descending to see best value products.
+
+Notes:
+- $project fields and a computed valueScore using $divide.
+- $sort on valueScore.
+
+
+
+Scenario 38: Multi-criteria filter using $and and $or
+-----------------------------------------------------
+Description:
+Find products that:
+- are inStock = true AND
+- (category is "Electronics" OR category is "Accessories") AND
+- (price < 100 OR rating >= 4.5)
+
+Show basic fields.
+
+Notes:
+- Use $match with nested $and and $or conditions.
+
+
+
+Scenario 39: Per-brand price bucket summary
+-------------------------------------------
+Description:
+For a specific brand (e.g., "SoundSphere"):
+- consider only products of that brand,
+- bucket them into ranges [0,50), [50,150), [150,500),
+- for each bucket, compute:
+  - count,
+  - average rating.
+
+Notes:
+- Initial $match on brand.
+- $bucket on price.
+- output count and avgRating.
+
+
+
+Scenario 40: Full pipeline combining many concepts
+--------------------------------------------------
+Description:
+Build a complex analytics pipeline:
+- Step 1: Filter to in-stock products with rating >= 4.0.
+- Step 2: Add priceTier (cheap/mid/expensive).
+- Step 3: Group by (category, priceTier) to compute:
+  - count,
+  - avgPrice,
+  - avgRating.
+- Step 4: Only keep groups where count >= 2.
+- Step 5: Sort by category ascending, then avgRating descending.
+
+Notes:
+- Uses: $match, $addFields with $cond, $group, $match on group result, $sort.

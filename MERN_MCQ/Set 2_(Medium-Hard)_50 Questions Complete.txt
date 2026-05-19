@@ -1,4 +1,4 @@
-SET - 2 | Complete 50 questions set for WIngs - 1
+SET - 2 | Complete 50 questions set for Wings - 1
 
 Q1.
 console.log(1);

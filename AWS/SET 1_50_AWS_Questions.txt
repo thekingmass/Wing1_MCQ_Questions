@@ -1,0 +1,1018 @@
+# AWS MCQ Set – 50 Questions (EC2, Lambda, Beanstalk, ECS/Fargate, Code*, DBs)
+
+Format per question:
+- difficulty: Easy / Medium / Hard
+- Question + Options (A–D)
+- Correct Answer
+- Explanation (why correct is right, why others are wrong)
+
+---
+
+## Q1
+difficulty: Easy
+
+A startup wants to store its application source code in a **private Git repository** on AWS, use `git push/pull`, and control access via **IAM**. Which service is MOST appropriate?
+
+A. Amazon S3  
+B. AWS CodeCommit  
+C. AWS CodeDeploy  
+D. AWS CodeBuild  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B. AWS CodeCommit**: Correct – CodeCommit is a fully managed **private Git repository** service on AWS, integrated with IAM.
+- A: S3 is object storage, not a Git repo; no branches/commits.
+- C: CodeDeploy is for **deploying** applications, not storing source code.
+- D: CodeBuild is for **building/testing** code, not hosting it.
+
+---
+
+## Q2
+difficulty: Easy
+
+Which AWS service is a **managed relational database** that supports engines like MySQL and PostgreSQL, and handles backups and patching?
+
+A. Amazon DynamoDB  
+B. Amazon RDS  
+C. Amazon S3  
+D. Amazon ElastiCache  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B. Amazon RDS**: Correct – Managed **relational** DB (SQL), supports MySQL/Postgres/etc., with backups/patching.
+- A: DynamoDB is NoSQL key-value/document DB.
+- C: S3 is object storage.
+- D: ElastiCache is in-memory cache (Redis/Memcached).
+
+---
+
+## Q3
+difficulty: Easy
+
+Which AWS service is a **fully managed NoSQL key-value and document database** designed for **single-digit millisecond latency** at any scale?
+
+A. Amazon RDS  
+B. Amazon DynamoDB  
+C. Amazon Redshift  
+D. Amazon S3  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B. DynamoDB**: Correct – NoSQL key-value/document DB with massive scale and low latency.
+- A: RDS is relational SQL.
+- C: Redshift is a data warehouse for analytics (OLAP), not key-value.
+- D: S3 is object storage, not a DB.
+
+---
+
+## Q4
+difficulty: Easy
+
+You need to store **log files and images** at low cost with **high durability** and no need for SQL queries. Which AWS service is MOST suitable?
+
+A. Amazon RDS  
+B. Amazon S3  
+C. Amazon ElastiCache  
+D. Amazon DynamoDB  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B. S3**: Correct – Object storage; ideal for logs, images, backups, high durability, low cost.
+- A: RDS is for relational data, overkill for files.
+- C: ElastiCache is in-memory cache, not persistent store for logs/images.
+- D: DynamoDB is for structured key-value items, not large files.
+
+---
+
+## Q5
+difficulty: Easy
+
+Which of the following best describes **AWS Lambda**?
+
+A. A service to provision and manage EC2 instances manually.  
+B. A compute service that runs code without provisioning or managing servers, billed per request and execution time.  
+C. A fully managed relational database.  
+D. A service for hosting private Git repositories.  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B. Lambda**: Correct – Serverless compute; no server management; billed per invocation + duration.
+- A: That describes EC2.
+- C: That’s RDS.
+- D: That’s CodeCommit.
+
+---
+
+## Q6
+difficulty: Easy
+
+Which of the following correctly matches the service to its **primary purpose**?
+
+A. Amazon RDS – relational DB; Amazon DynamoDB – NoSQL; Amazon ElastiCache – in-memory cache.  
+B. Amazon RDS – object storage; DynamoDB – CI/CD; ElastiCache – Git hosting.  
+C. Amazon RDS – in-memory cache; DynamoDB – data warehouse; ElastiCache – relational DB.  
+D. Amazon RDS – analytics engine; DynamoDB – source control; ElastiCache – S3 alternative.  
+
+**Correct Answer:** A
+
+**Explanation:**
+- **A**: Correct:
+  - RDS → relational DB,
+  - DynamoDB → NoSQL key-value/document,
+  - ElastiCache → in-memory cache.
+- B/C/D: Mix up roles completely.
+
+---
+
+## Q7
+difficulty: Easy
+
+Which statement about **EC2 Security Groups** is TRUE?
+
+A. They are stateless and support allow and deny rules.  
+B. They are stateful and support only allow rules.  
+C. They are applied only at the subnet level.  
+D. They always block all outbound traffic and cannot be changed.  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B**: Correct – Security Groups are **stateful** and have **allow-only** rules.
+- A: Stateless and allow+deny describes NACLs, not SGs.
+- C: SGs are attached to ENIs/instances, not only subnet level.
+- D: By default they allow all outbound; you can configure them.
+
+---
+
+## Q8
+difficulty: Easy
+
+Which AWS service is best suited for **private Git repositories**, integrated with **IAM**?
+
+A. AWS CodePipeline  
+B. AWS CodeBuild  
+C. AWS CodeCommit  
+D. AWS CodeDeploy  
+
+**Correct Answer:** C
+
+**Explanation:**
+- **C. CodeCommit**: Correct – Git hosting with IAM-based access.
+- A: CodePipeline orchestrates CI/CD.
+- B: CodeBuild builds/tests code.
+- D: CodeDeploy deploys apps to EC2/Lambda/on-prem.
+
+---
+
+## Q9
+difficulty: Easy
+
+Which service is used to **deploy** application code to EC2 instances or Lambda functions?
+
+A. AWS CodeCommit  
+B. AWS CodeDeploy  
+C. AWS CodeBuild  
+D. AWS CodePipeline  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B. CodeDeploy**: Correct – Automates deployments to EC2, Lambda, on-prem.
+- A: CodeCommit stores source.
+- C: CodeBuild compiles/tests.
+- D: CodePipeline orchestrates stages.
+
+---
+
+## Q10
+difficulty: Easy
+
+Which service is used to **orchestrate** a CI/CD pipeline that connects source, build, and deploy stages?
+
+A. AWS CodeCommit  
+B. AWS CodePipeline  
+C. AWS CodeBuild  
+D. AWS CodeDeploy  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B. CodePipeline**: Correct – Coordinates end-to-end CI/CD.
+- A: Git repos.
+- C: Build/test only.
+- D: Deploy only.
+
+---
+
+## Q11
+difficulty: Medium
+
+A small REST API in Node.js usually has very low traffic but occasionally experiences **sudden spikes**. The team wants:
+
+- **No server management**,  
+- **Pay-per-use**,  
+- Automatic scaling,  
+- Okay with a bit of cold-start latency.
+
+Which option is BEST?
+
+A. EC2 instance with fixed size  
+B. Elastic Beanstalk with Node.js platform  
+C. Lambda with API Gateway  
+D. ECS service on EC2 behind a load balancer  
+
+**Correct Answer:** C
+
+**Explanation:**
+- **C. Lambda + API Gateway**: Correct – Serverless API; scales per request; pay-per-use; suits low + spiky traffic.
+- A/B/D: Require EC2; you pay for idle time; more ops effort.
+
+---
+
+## Q12
+difficulty: Medium
+
+You want to deploy a Python web app quickly. You want AWS to automatically provision **EC2, load balancer, and Auto Scaling**, but still be able to **SSH into instances**. Which service should you choose?
+
+A. AWS Lambda  
+B. AWS Elastic Beanstalk  
+C. Amazon ECS with Fargate  
+D. Amazon S3  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B. Elastic Beanstalk**: Correct – PaaS that sets up EC2, ALB, ASG; you can still SSH.
+- A: Lambda is for functions, not long-lived web servers.
+- C: ECS+Fargate is container orchestration; doesn’t match “Beanstalk-style” description.
+- D: S3 is not compute.
+
+---
+
+## Q13
+difficulty: Medium
+
+You run a CPU-intensive batch job for 2 hours every night. It is **interruptible** and time-flexible. You want to minimize cost and are comfortable managing EC2. Which EC2 pricing model is BEST?
+
+A. On-Demand instance running 24/7  
+B. Spot instance launched only for the job window  
+C. 1-year Reserved Instance  
+D. Dedicated Host  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B. Spot**: Correct – Cheapest for interruptible, flexible tasks.
+- A/C: You’d pay even when the job isn’t running.
+- D: Expensive; for compliance/licensing, not cost-minimized batch.
+
+---
+
+## Q14
+difficulty: Medium
+
+An EC2 instance has a root EBS volume (Delete on termination = checked) and a data EBS volume (Delete on termination = unchecked). You **STOP** the instance at night and **START** it in the morning. What happens to the volumes?
+
+A. Both are deleted when stopped and recreated on start.  
+B. Root is deleted; data persists.  
+C. Both persist with their data intact.  
+D. Root persists; data is deleted on stop.  
+
+**Correct Answer:** C
+
+**Explanation:**
+- **C**: Correct – Stop/Start does **not** trigger Delete-on-termination; both EBS volumes persist.
+- A/B/D: Confuse stopping with termination.
+
+---
+
+## Q15
+difficulty: Medium
+
+What happens to data on an **instance store** volume if you **stop and then start** an EC2 instance?
+
+A. Data persists across stop/start like EBS.  
+B. Data is lost when stopped and the volume is empty after restart.  
+C. Data is automatically copied to EBS on stop.  
+D. Data is moved to S3 on stop.  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B**: Correct – Instance store is ephemeral; data lost on stop/terminate/host failure.
+- A/C/D: Incorrect behaviors.
+
+---
+
+## Q16
+difficulty: Medium
+
+Your RDS MySQL database CPU is high mostly due to frequent **read** queries for the same product data. You want to reduce load and latency without changing DB engine. Which is the BEST choice?
+
+A. Move all product data to DynamoDB.  
+B. Add read replicas in RDS and ignore caching.  
+C. Use Amazon ElastiCache (Redis/Memcached) as a read cache in front of RDS.  
+D. Store cached data in CodeCommit.  
+
+**Correct Answer:** C
+
+**Explanation:**
+- **C. ElastiCache**: Correct – Ideal for caching read-heavy, frequently accessed data.
+- A: Migration is heavier; not necessary.
+- B: Read replicas help, but caching is the classic answer for repeated reads.
+- D: CodeCommit is source control, not cache.
+
+---
+
+## Q17
+difficulty: Medium
+
+Your application needs:
+
+- Relational data model and SQL queries  
+- Automatic backups and patching  
+- High availability with Multi-AZ  
+
+Which AWS service is MOST appropriate?
+
+A. Amazon S3  
+B. Amazon DynamoDB  
+C. Amazon RDS  
+D. Amazon ElastiCache  
+
+**Correct Answer:** C
+
+**Explanation:**
+- **C. RDS**: Correct – Managed relational DB with Multi-AZ and backups.
+- A: Object storage, not SQL DB.
+- B: NoSQL, not relational.
+- D: Cache, not DB.
+
+---
+
+## Q18
+difficulty: Medium
+
+A gaming app needs to store player profiles and scores with **very low latency**, handle **huge traffic spikes**, and does **not** need complex SQL joins. Which service is BEST?
+
+A. Amazon RDS MySQL  
+B. Amazon DynamoDB  
+C. Amazon ElastiCache as the only store  
+D. Amazon Redshift  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B. DynamoDB**: Correct – NoSQL, high throughput & low latency.
+- A: RDS can work, but scaling as easily as DynamoDB is harder.
+- C: ElastiCache is a cache, not primary durable store.
+- D: Redshift is for analytics, not transactional workloads.
+
+---
+
+## Q19
+difficulty: Medium
+
+Which of the following is **NOT** a typical use of Amazon S3?
+
+A. Storing application logs  
+B. Hosting static website assets  
+C. Acting as the primary relational database for transactional data  
+D. Storing image backups  
+
+**Correct Answer:** C
+
+**Explanation:**
+- **C**: Correct – S3 is not a relational DB.
+- A/B/D: Valid uses (logs, static files, backups).
+
+---
+
+## Q20
+difficulty: Medium
+
+Which statement about **AWS Lambda** is TRUE?
+
+A. You must manage the EC2 instances that host Lambda.  
+B. Lambda scales by creating multiple execution environments for concurrent requests.  
+C. Lambda can maintain permanent TCP connections across invocations.  
+D. Lambda functions never experience cold starts.  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B**: Correct – concurrency is handled by multiple environments.
+- A: You don’t manage EC2 under Lambda.
+- C: Lambda is request-based, not for long-lived TCP.
+- D: Cold starts can happen.
+
+---
+
+## Q21
+difficulty: Medium
+
+You want to run containers in ECS but **do not** want to manage EC2 instances, and you want to pay only for vCPU and memory for tasks. Which option is BEST?
+
+A. ECS with EC2 launch type  
+B. ECS with Fargate launch type  
+C. EC2 Auto Scaling Group with Docker installed  
+D. Elastic Beanstalk with Docker platform on EC2  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B. Fargate**: Correct – Serverless containers; AWS manages hosts; pay per task resources.
+- A/C/D: You manage EC2.
+
+---
+
+## Q22
+difficulty: Medium
+
+You have a stateful chat server that maintains persistent TCP connections and large in-memory session state. It must be online 24/7. Which compute option is MOST appropriate?
+
+A. AWS Lambda with API Gateway  
+B. ECS tasks on Fargate that scale to zero when idle  
+C. EC2 instances (possibly in an Auto Scaling group)  
+D. Elastic Beanstalk worker environment pulling SQS  
+
+**Correct Answer:** C
+
+**Explanation:**
+- **C. EC2**: Correct – Best for long-lived, stateful servers with persistent connections.
+- A/B/D: Designed more for stateless or message-driven workloads; not ideal for persistent TCP + in-memory state.
+
+---
+
+## Q23
+difficulty: Medium
+
+Which of these is a key difference between **ECS on EC2** and **ECS on Fargate**?
+
+A. ECS on EC2 is serverless, Fargate requires you to manage EC2.  
+B. ECS on EC2 requires you to manage EC2 instances; Fargate does not.  
+C. ECS on EC2 can only run one container per instance; Fargate can run many.  
+D. ECS on EC2 cannot auto scale.  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B**: Correct – EC2 launch type → you manage instances; Fargate → AWS manages.
+- A/C/D: Incorrect statements.
+
+---
+
+## Q24
+difficulty: Medium
+
+Which combination of services is correctly mapped to their primary roles?
+
+A. CodeCommit – build; CodeBuild – source; CodeDeploy – cache; CodePipeline – DB.  
+B. CodeCommit – Git repos; CodeBuild – build/test; CodeDeploy – deployment; CodePipeline – CI/CD orchestration.  
+C. CodeCommit – logging; CodeBuild – deploy; CodeDeploy – storage; CodePipeline – analytics.  
+D. CodeCommit – cache; CodeBuild – S3; CodeDeploy – Git; CodePipeline – DynamoDB.  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B**: Correct functional mapping.
+- A/C/D: Random incorrect pairings.
+
+---
+
+## Q25
+difficulty: Medium
+
+You want a **high-performance relational database** that is **MySQL-compatible**, offers higher throughput than standard RDS MySQL, and is fully managed. Which service is BEST?
+
+A. Amazon DynamoDB  
+B. Amazon Aurora (MySQL-compatible)  
+C. Amazon Redshift  
+D. Amazon ElastiCache  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B. Aurora**: Correct – High-performance MySQL/Postgres-compatible engine, managed by RDS.
+- A: NoSQL.
+- C: Data warehouse.
+- D: Cache.
+
+---
+
+## Q26
+difficulty: Hard
+
+Your company wants to run containerized microservices with ECS. Requirements:
+
+- Use existing fleet of **custom EC2 Spot instances** with monitoring agents.  
+- Maximize cost savings using Spot.  
+- Full control of OS and host-level networking.  
+- Need ECS to just schedule containers.
+
+Which is the BEST architecture?
+
+A. ECS with Fargate launch type + Spot pricing  
+B. ECS with EC2 launch type on Spot instances  
+C. Lambda with container image support  
+D. Elastic Beanstalk with Docker on Fargate  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B. ECS EC2 on Spot**: Correct – Uses custom Spot instances for cost + control; ECS only schedules tasks.
+- A: Fargate doesn’t let you use your own EC2 Spot fleet.
+- C: Lambda is not a general container orchestrator.
+- D: Beanstalk doesn’t give the same host-level control as ECS+EC2.
+
+---
+
+## Q27
+difficulty: Hard
+
+A startup runs a Python web app. They want:
+
+- AWS to manage EC2 + ALB + Auto Scaling,  
+- Rolling updates of new application versions,  
+- Ability to access underlying logs and SSH to instances.
+
+Which combination is MOST suitable?
+
+A. Elastic Beanstalk for app + RDS for DB  
+B. Lambda + API Gateway only  
+C. ECS on Fargate only  
+D. Static site on S3 with CloudFront  
+
+**Correct Answer:** A
+
+**Explanation:**
+- **A**: Correct – Beanstalk for app deployment + RDS for DB is a classic architecture.
+- B: Lambda doesn’t match “EC2 + ALB + ASG + SSH” requirement.
+- C: ECS Fargate doesn’t automatically manage full web stack like Beanstalk.
+- D: S3 static hosting is not suitable for a Python server-side app.
+
+---
+
+## Q28
+difficulty: Hard
+
+You are using ECS with EC2 launch type. Which responsibility **remains with you** and is **not** handled automatically by ECS?
+
+A. Scheduling containers onto EC2 instances.  
+B. Provisioning and patching the EC2 instances in the cluster.  
+C. Registering tasks with the ECS control plane.  
+D. Managing container placement constraints.  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B**: Correct – You must provision/patch EC2 hosts.
+- A/C/D: ECS service handles container scheduling, registration, and placement rules.
+
+---
+
+## Q29
+difficulty: Hard
+
+An application uses RDS for relational data and S3 for object storage. During peak times, RDS CPU is at 100%, mainly from repeated SELECTs on a “products” table. You want the **quickest win** with minimal application code changes. Which is BEST?
+
+A. Move the products table to DynamoDB.  
+B. Add an ElastiCache Redis cluster and modify the app to read from cache when possible.  
+C. Replace RDS with Redshift.  
+D. Store products JSON files only in S3 and stop using RDS.  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B. ElastiCache**: Correct – Add cache + small app changes (cache-first reads).
+- A: DynamoDB migration is heavier.
+- C/D: Replace core DB with analytics or file store – not minimal change, not optimal.
+
+---
+
+## Q30
+difficulty: Hard
+
+Which is the **LEAST appropriate** choice for a workload that needs:
+
+- Long-lived, bidirectional WebSocket connections,  
+- Large in-memory state,  
+- 24/7 availability,  
+- Custom OS-level networking tweaks.
+
+A. EC2 instances (maybe ASG)  
+B. ECS on EC2 with long-running tasks  
+C. ECS on Fargate with long-running tasks  
+D. AWS Lambda with API Gateway  
+
+**Correct Answer:** D
+
+**Explanation:**
+- **D. Lambda**: Correct – Lambda is request/response, not for persistent WebSockets or large in-memory state.
+- A/B/C: All can support long-lived containers/servers; Lambda cannot.
+
+---
+
+## Q31
+difficulty: Hard
+
+You have a Lambda function accessing a private RDS DB in a VPC. Sometimes cold starts are slow. Which configuration is most likely to **reduce additional cold start latency** related to VPC networking?
+
+A. Removing the function’s IAM role.  
+B. Configuring the Lambda to run outside the VPC and using a public RDS endpoint (if appropriate).  
+C. Increasing the Lambda timeout from 3s to 10s.  
+D. Reducing the Lambda memory size.  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B**: Running Lambda outside VPC avoids creating ENIs on cold start, reducing latency (when RDS is accessible publicly or via another secure pattern).
+- A: Removing IAM role breaks access.
+- C: Just gives more time; doesn’t reduce cold start overhead.
+- D: Might slow execution; not about network init.
+
+---
+
+## Q32
+difficulty: Hard
+
+Which scenario is the **LEAST suitable** for **AWS Lambda**?
+
+A. Processing S3 object upload events with short image-resize code.  
+B. Running a scheduled cleanup job that runs for 5 seconds every hour.  
+C. Serving a low-traffic REST API with occasional spikes, via API Gateway.  
+D. Running a multiplayer game server that needs persistent TCP connections and high-frequency updates.  
+
+**Correct Answer:** D
+
+**Explanation:**
+- **D**: Correct – Game servers with persistent connections & real-time updates are poor fit for Lambda.
+- A/B/C: All strong Lambda use cases.
+
+---
+
+## Q33
+difficulty: Hard
+
+Which of the following is TRUE about **Security Groups vs Network ACLs**?
+
+A. Security Groups are stateless; NACLs are stateful.  
+B. Security Groups support both allow and deny rules; NACLs only allow rules.  
+C. Security Groups are stateful with allow-only rules; NACLs are stateless with allow and deny rules.  
+D. Both Security Groups and NACLs are stateless.  
+
+**Correct Answer:** C
+
+**Explanation:**
+- **C**: Correct mapping:
+  - SG: stateful, allow-only,
+  - NACL: stateless, allow+deny.
+- A/B/D: Invert or misstate behaviors.
+
+---
+
+## Q34
+difficulty: Hard
+
+A Lambda function has timeout = 30 seconds and memory = 256 MB. It often times out while doing heavy CPU work. Which change is MOST likely to help without changing code logic?
+
+A. Reduce memory to 128 MB.  
+B. Increase memory to 512 MB.  
+C. Change runtime from Node.js to Python.  
+D. Add more IAM permissions.  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B**: More memory in Lambda also gives more CPU, potentially reducing run time.
+- A: Less memory → less CPU.
+- C: Runtime change might help in some cases but is not guaranteed simple fix.
+- D: IAM permissions not related to CPU or timeouts.
+
+---
+
+## Q35
+difficulty: Hard
+
+You want to automatically build and test code on every push to a CodeCommit repo, then deploy to Lambda, all orchestrated in a managed way. Which service combination is MOST appropriate?
+
+A. CodeCommit, CodeBuild, CodeDeploy, CodePipeline  
+B. CodeCommit, S3, Lambda, CloudWatch Logs  
+C. CodeBuild, S3, CloudTrail, CodeDeploy  
+D. CodeCommit, Redshift, CodeDeploy, DynamoDB  
+
+**Correct Answer:** A
+
+**Explanation:**
+- **A**: Correct – CodeCommit (source), CodeBuild (build), CodeDeploy (deploy), CodePipeline (orchestrate).
+- Others: mix in irrelevant services (S3, Redshift, DynamoDB, CloudTrail) as core CI/CD.
+
+---
+
+## Q36
+difficulty: Hard
+
+Which statement about **Aurora** is MOST accurate?
+
+A. Aurora is a NoSQL key-value store.  
+B. Aurora is a high-performance, MySQL/PostgreSQL-compatible relational DB engine managed by Amazon RDS.  
+C. Aurora is an in-memory cache compatible with Redis.  
+D. Aurora is an object storage layer on top of S3.  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B**: Correct – Aurora is part of RDS family; MySQL/Postgres-compatible, high-performance.
+- A/C/D: Describe DynamoDB/ElastiCache/S3-like features, not Aurora.
+
+---
+
+## Q37
+difficulty: Hard
+
+Which of the following is **NOT** a common property of Amazon RDS?
+
+A. Automated backups  
+B. Managed patching of the database engine  
+C. Multi-AZ deployments for high availability  
+D. Infinite horizontal scaling to millions of requests per second with key-value access  
+
+**Correct Answer:** D
+
+**Explanation:**
+- **D**: Correct – That’s DynamoDB’s domain, not RDS.
+- A/B/C: Are true RDS features.
+
+---
+
+## Q38
+difficulty: Hard
+
+You are designing a system where:
+
+- CodeCommit stores source,  
+- CodeBuild runs tests,  
+- CodeDeploy deploys to EC2,  
+- CodePipeline orchestrates everything,  
+- CloudWatch Events triggers the pipeline on pushes.
+
+Which AWS service is primarily responsible for **connecting** these stages?
+
+A. CodeDeploy  
+B. CodeBuild  
+C. CodePipeline  
+D. CodeCommit  
+
+**Correct Answer:** C
+
+**Explanation:**
+- **C. CodePipeline**: Correct – Orchestrates all phases.
+- A/B/D: Single-purpose services, not full pipeline orchestrators.
+
+---
+
+## Q39
+difficulty: Hard
+
+Which of the following is the **LEAST appropriate** use of Amazon DynamoDB?
+
+A. Storing user session data with key-based lookups.  
+B. Storing product catalog items with partition key lookups.  
+C. Serving as a high-throughput cache in front of RDS for frequently accessed data.  
+D. Storing IoT event data at very high write rates.  
+
+**Correct Answer:** C
+
+**Explanation:**
+- **C**: Least appropriate – DynamoDB is a DB, not just a cache; ElastiCache is for caching.
+- A/B/D: Valid DynamoDB use cases.
+
+---
+
+## Q40
+difficulty: Hard
+
+A Lambda function is triggered by SQS and processes messages. Occasionally, traffic spikes to thousands of messages per second. How does Lambda scale here?
+
+A. It processes all messages one by one in a single execution environment.  
+B. It automatically increases concurrency by creating more execution environments (up to configured limits).  
+C. It rejects additional messages when one environment is busy.  
+D. It scales by adding more CPU cores to a single environment.  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B**: Correct – Lambda scales out concurrency by spinning up more environments.
+- A/C/D: Incorrect models.
+
+---
+
+## Q41
+difficulty: Hard
+
+A team wants to run containerized workloads using ECS but also leverage fully serverless compute so they don’t manage cluster capacity or scaling. They also want to run short-lived jobs triggered periodically. Which compute model is BEST?
+
+A. ECS on EC2 with Spot instances  
+B. ECS on Fargate  
+C. EC2 Auto Scaling Group with cron jobs  
+D. Elastic Beanstalk worker environment  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B. Fargate**: Correct – Serverless containers, no EC2 mgmt; good for short-lived jobs.
+- A/C/D: Require EC2 management.
+
+---
+
+## Q42
+difficulty: Hard
+
+Which is the **LEAST** suitable use of Elastic Beanstalk?
+
+A. Deploying a traditional web app that needs EC2-level access and auto scaling.  
+B. Rapidly deploying a Java or Node.js app without hand-managing EC2/ALB/ASG.  
+C. Deploying a complex microservices mesh of dozens of containers each with specific placement constraints.  
+D. Running a simple web API with managed deployment pipelines.  
+
+**Correct Answer:** C
+
+**Explanation:**
+- **C**: Beanstalk is not ideal for highly complex microservices meshes – ECS/EKS is better.
+- A/B/D: Good fits for Beanstalk.
+
+---
+
+## Q43
+difficulty: Hard
+
+Which of the following is a **FALSE** statement about instance store vs EBS?
+
+A. EBS can persist across stop/start; instance store data is lost when the instance stops.  
+B. EBS volumes can be snapshotted; instance store cannot be snapshotted directly.  
+C. Instance store is ephemeral; EBS is designed for persistent storage.  
+D. Instance store is always more durable than EBS under all failure modes.  
+
+**Correct Answer:** D
+
+**Explanation:**
+- **D**: False – instance store is **less durable**, ephemeral; EBS is more durable and snapshottable.
+- A/B/C: True statements.
+
+---
+
+## Q44
+difficulty: Hard
+
+You want to run a scheduled job that:
+
+- Executes a script for 30 seconds every hour,  
+- Needs no persistent state,  
+- Should have near-zero cost when idle,  
+- Should scale automatically if many events happen at once.
+
+Which is the BEST approach?
+
+A. EC2 instance with cron  
+B. Lambda function triggered by EventBridge (CloudWatch Events)  
+C. ECS service always running one task  
+D. Beanstalk environment with one EC2 instance  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B. Lambda**: Correct – Ideal for short scheduled jobs, scales automatically, no cost when idle.
+- A/C/D: EC2 always running → pay when idle.
+
+---
+
+## Q45
+difficulty: Hard
+
+A company is migrating from on-prem Git to AWS. They want:
+
+- Fully managed Git hosting,  
+- Private repos with IAM control,  
+- Tight integration with CodeBuild/CodePipeline.  
+
+Which single AWS service primarily satisfies the **Git hosting** requirement?
+
+A. AWS CodeCommit  
+B. AWS CodePipeline  
+C. Amazon S3  
+D. AWS CodeDeploy  
+
+**Correct Answer:** A
+
+**Explanation:**
+- **A. CodeCommit**: Correct – Private Git hosting on AWS.
+- B: Pipeline orchestrator; not Git host.
+- C: Object store; no Git semantics.
+- D: Deployment tool.
+
+---
+
+## Q46
+difficulty: Hard
+
+You are building a read-heavy app with:
+
+- A relational schema and SQL joins,  
+- Huge volume of repeated read queries,  
+- Need for high performance and scalability.  
+
+Which combination is MOST appropriate?
+
+A. RDS MySQL alone, with no caching or replicas.  
+B. RDS MySQL with ElastiCache for caching hot reads.  
+C. DynamoDB with ElastiCache.  
+D. S3 with CloudFront only.  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B**: RDS for relational + ElastiCache for read caching is standard pattern.
+- A: Might struggle under heavy load without scaling strategies.
+- C: NoSQL replaces relational, not always appropriate.
+- D: S3+CF is static hosting, not relational DB.
+
+---
+
+## Q47
+difficulty: Hard
+
+Which statement about **CodeBuild** is TRUE?
+
+A. It hosts Git repositories.  
+B. It compiles code and runs tests in fully managed build environments.  
+C. It deploys applications to EC2 or Lambda.  
+D. It coordinates multi-stage CI/CD pipelines.  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B. CodeBuild**: Correct – Managed build service (compile, test).
+- A: Git hosting is CodeCommit.
+- C: Deploy is CodeDeploy.
+- D: Orchestration is CodePipeline.
+
+---
+
+## Q48
+difficulty: Hard
+
+Which is the **LEAST appropriate** service for implementing a **stateful cache** layer with Redis?
+
+A. ElastiCache  
+B. EC2 with Redis installed manually  
+C. DynamoDB  
+D. ElastiCache Redis replication group  
+
+**Correct Answer:** C
+
+**Explanation:**
+- **C. DynamoDB**: It’s a NoSQL DB, not an in-memory Redis cache.
+- A/B/D: All valid ways to run Redis-based caching.
+
+---
+
+## Q49
+difficulty: Hard
+
+Which AWS service would you choose for **OLAP (analytical)** queries over very large datasets, not for OLTP transactions?
+
+A. Amazon RDS  
+B. Amazon Redshift  
+C. Amazon DynamoDB  
+D. Amazon ElastiCache  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B. Redshift**: Data warehouse for analytics (OLAP).
+- A: OLTP relational DB.
+- C: NoSQL key-value, not OLAP engine.
+- D: Cache, not analytical DB.
+
+---
+
+## Q50
+difficulty: Hard
+
+Which is the **LEAST appropriate** architecture for a simple, static marketing website with HTML, CSS, and images only?
+
+A. S3 static website hosting with CloudFront CDN  
+B. EC2 instance with Apache serving static files 24/7  
+C. S3 static site + Route 53 for DNS  
+D. S3 static site + CloudFront + SSL  
+
+**Correct Answer:** B
+
+**Explanation:**
+- **B**: Least appropriate – Overkill; costs more; server to manage for static files.
+- A/C/D: All appropriate, using S3 + CDN + DNS; minimal management and cost.
